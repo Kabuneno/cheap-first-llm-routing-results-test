@@ -1,0 +1,143 @@
+{
+ "n_prompts": 200,
+ "per_part_n": {
+  "instruction_following": 50,
+  "math": 40,
+  "coding": 40,
+  "real_user": 40,
+  "business": 30
+ },
+ "cost": {
+  "total_usd": {
+   "ours": 0.064923,
+   "auto": 0.69467,
+   "terra": 0.231187
+  },
+  "ours_over_auto": 0.0935,
+  "ours_over_auto_ci95": [
+   0.0628,
+   0.1443
+  ],
+  "ours_over_terra": 0.2808,
+  "ours_over_terra_ci95": [
+   0.2092,
+   0.389
+  ],
+  "per_part_usd": {
+   "instruction_following": {
+    "ours": 0.00847,
+    "auto": 0.173122,
+    "terra": 0.057505
+   },
+   "math": {
+    "ours": 0.001911,
+    "auto": 0.022065,
+    "terra": 0.012944
+   },
+   "coding": {
+    "ours": 0.025188,
+    "auto": 0.028932,
+    "terra": 0.019274
+   },
+   "real_user": {
+    "ours": 0.027994,
+    "auto": 0.45594,
+    "terra": 0.129738
+   },
+   "business": {
+    "ours": 0.00136,
+    "auto": 0.014611,
+    "terra": 0.011726
+   }
+  }
+ },
+ "quality_vs_auto": {
+  "n_graded": 200,
+  "excluded": [],
+  "ours_pass_pct": 90.5,
+  "auto_pass_pct": 92.5,
+  "difference_points": -2.0,
+  "difference_ci95": [
+   -6.0,
+   2.0
+  ],
+  "ours_only_passed": 7,
+  "auto_only_passed": 11,
+  "per_part": {
+   "instruction_following": {
+    "n": 50,
+    "ours_pass_pct": 80.0,
+    "auto_pass_pct": 82.0
+   },
+   "math": {
+    "n": 40,
+    "ours_pass_pct": 97.5,
+    "auto_pass_pct": 100.0
+   },
+   "coding": {
+    "n": 40,
+    "ours_pass_pct": 95.0,
+    "auto_pass_pct": 95.0
+   },
+   "real_user": {
+    "n": 40,
+    "ours_pass_pct": 85.0,
+    "auto_pass_pct": 92.5
+   },
+   "business": {
+    "n": 30,
+    "ours_pass_pct": 100.0,
+    "auto_pass_pct": 96.7
+   }
+  }
+ },
+ "quality_vs_terra_code_graded": {
+  "n_graded": 130,
+  "excluded": [],
+  "ours_pass_pct": 90.0,
+  "terra_pass_pct": 93.8,
+  "difference_points": -3.8,
+  "difference_ci95": [
+   -9.2,
+   1.5
+  ],
+  "ours_only_passed": 4,
+  "terra_only_passed": 9,
+  "per_part": {
+   "instruction_following": {
+    "n": 50,
+    "ours_pass_pct": 80.0,
+    "terra_pass_pct": 88.0
+   },
+   "math": {
+    "n": 40,
+    "ours_pass_pct": 97.5,
+    "terra_pass_pct": 100.0
+   },
+   "coding": {
+    "n": 40,
+    "ours_pass_pct": 95.0,
+    "terra_pass_pct": 95.0
+   }
+  }
+ },
+ "auto_models": {
+  "GPT-6.1 Terra": 114,
+  "GPT-6 Luna": 50,
+  "Claude Sonnet 5.5": 36
+ },
+ "ours_routes": {
+  "luna": 190,
+  "luna+terra": 10
+ },
+ "unanswered": {
+  "ours": [],
+  "auto": [],
+  "terra": []
+ },
+ "not_run": {
+  "not_run": [],
+  "stopped_by_cap": false,
+  "total_spent_usd": 3.808128
+ }
+}
