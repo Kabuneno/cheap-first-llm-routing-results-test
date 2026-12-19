@@ -41,7 +41,7 @@ All three receive the identical request, once, through OpenRouter.
 
 - **Code-graded parts (130 prompts):** Google's IFEval checker as packaged in lm-eval (strict: every instruction must be followed); the last number in the answer must equal the key; MBPP code must pass all of the dataset's tests, run in a separate process with a 12-second limit. Applied to all three systems.
 - **Judged parts (70 prompts):** Gemini 4 Carbon (not in the pool, not told which system wrote the answer) gives a score from 0 to 1; 0.7 or more passes. The judge prompt and settings are the same as in the paper's test and are published in `grading/data/carbon_judge_spec.json`. For business tasks the judge also receives the task's checklist. **Only our router and Auto are judged** on these 70 prompts, to stay within budget; Terra's answers on them are published with their cost but not graded.
-- If the judge gives no usable grade after one repair attempt, the prompt is excluded **for both systems** and listed in the results.
+- If the judge gives no usable grade after one repair attempt (and, under Amendment 1, after one retry with a larger token limit), the prompt is excluded **for both systems** and listed in the results.
 
 ## 5. What is reported
 
@@ -63,3 +63,9 @@ All results are reported, whichever way they go. The grading rules in code are `
 ## 7. What is not published
 
 The router's code and settings, the internal prompts of its checks, the team's development data, the paper's private test sets, and raw API logs (they contain request metadata). The paper describes the method in enough detail to understand it.
+
+## 8. Amendments
+
+**Amendment 1 (2026-12-19, after the 5-prompt check run, before the full run).** In the check run (prompts ifeval-001, gsm8k-001, mbpp-001, arena-001, biz-001), the judge's grade of Auto's answer to arena-001 was empty: the judge used its whole 2,048-token limit on reasoning and wrote no grade (finish reason "length"). Long answers make the judge reason longer, so this would remove mostly prompts with long answers, which are more often Auto's, and could tilt the comparison. The paper's test had the same limit; 28 of its 803 judge calls were cut off this way.
+
+Change: if the judge's reply is cut off at its 2,048-token limit without a grade, the judge is asked once more with a limit of 8,192 tokens. Nothing else changes: same judge, prompt, settings and pass line; grades that finish under 2,048 tokens are unaffected. The cut-off call stays in the log. Expected extra cost: up to about $0.19 per retry. This amendment was committed before the full run started; the check run's other answers and grades are kept and reused.

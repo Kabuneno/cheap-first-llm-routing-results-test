@@ -101,14 +101,16 @@ def code_rule(ans):
     return None
 
 
-def carbon(client, key, prompt, answer):
+def carbon(client, key, prompt, answer, max_tokens=2048):
     """One frozen Carbon grade: main call; if it has text but no parsable score, ONE repair call (as in pilot)."""
     user = SPEC["user_template"].format(prompt=prompt, answer=answer)
     msgs = [{"role": "system", "content": SPEC["system_prompt"]}, {"role": "user", "content": user}]
-    r = client.call(key, "carbon", msgs, max_tokens=2048, label="carbon")
+    r = client.call(key, "carbon", msgs, max_tokens=max_tokens, label="carbon")
     if not r:
         return None, {"error": "carbon call failed"}
     raw = r.get("text") or ""
+    if r.get("finish") == "length" and not parse_score_json(raw):
+        return None, {"error": "cut_off_at_token_limit", "raw": raw, "max_tokens": max_tokens}
     parsed = parse_score_json(raw)
     if parsed and "score" in parsed:
         s = max(0.0, min(1.0, float(parsed["score"])))

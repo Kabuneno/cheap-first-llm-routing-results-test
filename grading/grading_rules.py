@@ -4,7 +4,9 @@
     MBPP unit tests (all of the dataset's asserts, run against the answer's code in a separate process);
   * judged parts: Gemini 4 Carbon, frozen spec, pass at score >= 0.7; for business tasks the judge also sees the
     task's checklist;
-  * an empty answer, or one cut off at max_tokens, fails without grading.
+  * an empty answer, or one cut off at max_tokens, fails without grading;
+  * Amendment 1 (made after the 5-prompt check run, before the full run): if the judge's reply is cut off at its
+    2,048-token limit without a grade, the judge is asked once more with a limit of 8,192 tokens.
 The helper modules (frc/router_test.py, frc/ifeval_grader.py, frc/judges.py) are published next to this file.
 """
 from frc import judges as J
@@ -51,8 +53,14 @@ def judge_grade(client, key, row, ans):
     if why:
         return {"passed": False, "score": 0.0, "detail": {"reason": why}}
     s, d = J.carbon(client, key, judge_task_text(row), ans["text"])
+    long_retry = False
+    if s is None and d.get("error") == "cut_off_at_token_limit":
+        # Amendment 1: the judge spent its 2,048-token limit thinking and wrote no grade; ask once more with 8,192.
+        long_retry = True
+        s, d = J.carbon(client, key + "|8k", judge_task_text(row), ans["text"], max_tokens=8192)
     if s is None:
-        return {"passed": None, "score": None, "detail": {"judge_error": d.get("error")}}
+        return {"passed": None, "score": None, "detail": {"judge_error": d.get("error"), "long_retry": long_retry}}
     p = d.get("parsed") or {}
     return {"passed": s >= J.PASS_LINE, "score": s,
-            "detail": {"reason": p.get("reason"), "critique": p.get("critique"), "repaired": bool(d.get("repaired"))}}
+            "detail": {"reason": p.get("reason"), "critique": p.get("critique"), "repaired": bool(d.get("repaired")),
+                       "long_retry": long_retry}}
