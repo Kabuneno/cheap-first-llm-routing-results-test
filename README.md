@@ -10,11 +10,23 @@ The cheapest model in a four-model pool (GPT-6 Luna) answers every request first
 
 ## The 2026-12-19 test
 
-- 200 single-turn prompts: IFEval 50, GSM8K 30 + CMATH 10, MBPP 40, Arena-Hard-Auto 40, business tasks written by the team 30.
-- The protocol (`PROTOCOL.md`), the prompts and the grading rules were committed **before** the run; see the commit history.
-- Results: `results/2026-12-19/summary.md` *(after the run)*.
+200 single-turn prompts: IFEval 50, GSM8K 30 + CMATH 10, MBPP 40, Arena-Hard-Auto 40, business tasks written by the team 30. The protocol (`PROTOCOL.md`), the prompts and the grading rules were committed **before** the run, and one amendment before the full run; see the commit history.
 
-This is a small public test of cost. The main evidence, two pre-registered evaluations on 441 prompts and 200 conversations, is in our paper: at 11.6% of Auto's cost on single requests (−2.0 points, 95% CI −4.8 to +0.7) and 6.5% on conversations.
+### Results
+
+| | Our router | OpenRouter Auto | Always Terra |
+|---|---|---|---|
+| Total cost, 200 prompts | $0.065 | $0.695 | $0.231 |
+| Passed (all 200 prompts) | 90.5% | 92.5% | not judged on all |
+| Passed (130 code-graded prompts) | 90.0% | | 93.8% |
+
+- **Cost: our router cost 9.3% of OpenRouter Auto's cost** (95% interval 6.3% to 14.4%) and 28.1% of always-Terra's (20.9% to 38.9%).
+- **Quality: 2.0 points below Auto** (95% interval −6.0 to +2.0); our router passed 7 prompts that Auto failed, and Auto passed 11 that ours failed. Against always-Terra on the code-graded prompts: −3.8 points (−9.2 to +1.5).
+- OpenRouter Auto chose GPT-6.1 Terra for 114 prompts, Claude Sonnet 5.5 for 36 and GPT-6 Luna for 50. Our router kept GPT-6 Luna's answer for 190 prompts and escalated 10 to GPT-6.1 Terra after its code check.
+
+Full results: `results/2026-12-19/summary.md`; exclusions and the one amendment: `results/2026-12-19/DEVIATIONS.md`. With 200 prompts the quality difference is uncertain by several points: this test shows cost, not equal quality.
+
+These results agree with the main evidence in our paper, two pre-registered evaluations whose data is not public: on 441 single requests our router cost 11.6% of Auto's at −2.0 points (95% CI −4.8 to +0.7), and on 200 conversations 6.5%.
 
 ## Repository layout
 
