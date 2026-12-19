@@ -12,6 +12,20 @@ The cheapest model in a four-model pool (GPT-6 Luna) answers every request first
 
 200 single-turn prompts: IFEval 50, GSM8K 30 + CMATH 10, MBPP 40, Arena-Hard-Auto 40, business tasks written by the team 30. The protocol (`PROTOCOL.md`), the prompts and the grading rules were committed **before** the run, and one amendment before the full run; see the commit history.
 
+### Why a new test, and how it differs from the paper's
+
+The numbers in our paper come from two pre-registered evaluations, run on 2026-12-11 (single requests) and 2026-12-15 (conversations), whose prompts and answers cannot be published (some prompts are real users' conversations, and some datasets do not allow republishing). So we ran a **new, separate test** on 2026-12-19: new prompts, a new protocol, everything published. Its purpose is to show, days later and in the open, that the same router still behaves as the paper reports. It is not a re-run of the paper's evaluation and its numbers are not the paper's numbers.
+
+| | Paper's evaluations (2026-12-11 and 2026-12-15) | This public test (2026-12-19) |
+|---|---|---|
+| Router | frozen router | the same frozen router, unchanged |
+| Requests | 450 single requests (441 graded) and 200 conversations | 200 single requests only |
+| Prompt sources | WildChat (real users), Arena-Hard, IFEval, LiveCodeBench, GSM8K, CMATH, 150 AI-generated tasks | Arena-Hard, IFEval, MBPP, GSM8K, CMATH, 30 business tasks written by the team; no item from the paper's test |
+| Compared with | OpenRouter Auto (same settings); always-Luna and always-Terra on the code-graded part | OpenRouter Auto (same settings); always-Terra |
+| AI judge | Gemini 4 Carbon for real-user requests, plus a second opinion from Claude Haiku and a small human comparison | Gemini 4 Carbon for real-user requests and business tasks, ours and Auto only; one retry when the judge's reply is cut off (Amendment 1) |
+| Decision rule | a quality margin fixed in advance, to decide whether quality was equal | no quality claim; cost is the main measure, quality is reported with its uncertainty |
+| Data | private (available to the organisers on request) | fully public |
+
 ### Results
 
 | | Our router | OpenRouter Auto | Always Terra |
