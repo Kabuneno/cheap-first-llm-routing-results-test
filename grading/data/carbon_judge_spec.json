@@ -1,0 +1,24 @@
+{
+ "name": "carbon_realuser_judge_v1 (frozen 2026-12-11)",
+ "source": "The team's judging code that produced the development labels; the same judge as in the paper's pre-registered test.",
+ "model": "google/gemini-4-carbon",
+ "system_prompt": "Grade the assistant answer with no gold reference.\nReturn ONLY this JSON object, nothing else (no markdown fences):\n{\"score\":0.0,\"reason\":\"one-sentence summary\",\"critique\":\"detailed grading notes\"}\nRules:\n- score is a number from 0 to 1 (use 0.85 not .85)\n- judge helpfulness, correctness, instruction following\n- punish invented facts and ignored constraints\n- reason: one short sentence\n- critique: full judgment — strengths, failures, constraint checks, why this score\n- do not mention which model wrote the answer\n",
+ "user_template": "Task:\n{prompt}\n\nCandidate answer:\n{answer}\n",
+ "request": {
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "reasoning": "not sent (effort 'default')",
+  "response_format": {
+   "type": "json_object"
+  },
+  "provider_order": null,
+  "allow_fallbacks": true
+ },
+ "answer_truncation": "none: the full answer text is sent (as in the original code)",
+ "parse": "parse_score_json from eval/graders/probe.py (JSON, fenced JSON, then score regex); score clipped to [0,1]",
+ "repair": "if the reply has text but no parsable score: ONE repair call (same model, max_tokens 256, json_object) asking to convert the first 2500 chars of the note into {score,reason,critique}; empty reply or failed repair -> score null (never 0), retried in the run's second pass",
+ "http_retries": "up to 3 attempts on 429/402/408/5xx/timeout, never on a parsed reply",
+ "pass_line": 0.7,
+ "code_rules_before_judge": "empty answer or answer cut off at max_tokens -> fail without calling the judge",
+ "system_prompt_sha256": "0f7be03a3cc2ef5f96a95b0ca6f16961f16c9aa12b3d0d5952bcbc7903f4fd96"
+}

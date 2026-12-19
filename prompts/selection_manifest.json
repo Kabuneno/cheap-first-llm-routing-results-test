@@ -1,0 +1,203 @@
+{
+ "seed": 20261219,
+ "drawn_utc": "2026-12-19T10:40:39+00:00",
+ "quota": {
+  "ifeval": 50,
+  "gsm8k": 30,
+  "cmath": 10,
+  "mbpp": 40,
+  "arena": 40
+ },
+ "rules": {
+  "min_chars": 30,
+  "max_chars": 3000,
+  "math_suffix": {
+   "en": "\n\nPut the final number alone on the last line.",
+   "zh": "\n\n最后一行只输出最终答案的数字。"
+  },
+  "mbpp_template": "Write a Python function for the following task.\n\n{task}\n\nYour function must pass this example test:\n{test}\n\nReturn the complete code in a single ```python code block."
+ },
+ "exclusion_corpus": {
+  "files": 15,
+  "texts": 1997,
+  "item_ids": 299
+ },
+ "sources": {
+  "ifeval": {
+   "repo": "google/IFEval",
+   "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+   "license": "apache-2.0",
+   "loaded": 541,
+   "excluded": {
+    "earlier_data": 78,
+    "content_or_length_rule": 0
+   },
+   "eligible": 463,
+   "chosen": 50,
+   "content_screen_replacements": [],
+   "order_after_chosen": [
+    "2571",
+    "2162",
+    "3567",
+    "2467",
+    "2977",
+    "2035",
+    "2880",
+    "1656",
+    "2515",
+    "2590",
+    "1879",
+    "2292",
+    "3442",
+    "1634",
+    "202",
+    "3629",
+    "1773",
+    "3644",
+    "3386",
+    "3425"
+   ]
+  },
+  "gsm8k": {
+   "repo": "openai/gsm8k",
+   "revision": "740312add88f781978c0658806c59bc2815b9866",
+   "license": "mit",
+   "loaded": 1319,
+   "excluded": {
+    "earlier_data": 20,
+    "content_or_length_rule": 0
+   },
+   "eligible": 1299,
+   "chosen": 30,
+   "content_screen_replacements": [],
+   "order_after_chosen": [
+    "gsm8k-test-88",
+    "gsm8k-test-1171",
+    "gsm8k-test-609",
+    "gsm8k-test-1249",
+    "gsm8k-test-734",
+    "gsm8k-test-85",
+    "gsm8k-test-544",
+    "gsm8k-test-1043",
+    "gsm8k-test-1235",
+    "gsm8k-test-424",
+    "gsm8k-test-197",
+    "gsm8k-test-1161",
+    "gsm8k-test-1210",
+    "gsm8k-test-664",
+    "gsm8k-test-802",
+    "gsm8k-test-729",
+    "gsm8k-test-1059",
+    "gsm8k-test-183",
+    "gsm8k-test-492",
+    "gsm8k-test-660"
+   ]
+  },
+  "cmath": {
+   "repo": "weitianwen/cmath",
+   "revision": "6a626b7266f7c84fd2d2421ad695ffb34b8f9d69",
+   "license": "cc-by-4.0",
+   "dropped_non_numeric": 34,
+   "loaded": 1064,
+   "excluded": {
+    "earlier_data": 15,
+    "content_or_length_rule": 0
+   },
+   "eligible": 1049,
+   "chosen": 10,
+   "content_screen_replacements": [],
+   "order_after_chosen": [
+    "cmath-test-633",
+    "cmath-test-938",
+    "cmath-test-494",
+    "cmath-test-255",
+    "cmath-test-779",
+    "cmath-test-818",
+    "cmath-test-819",
+    "cmath-test-369",
+    "cmath-test-501",
+    "cmath-test-1048",
+    "cmath-test-921",
+    "cmath-test-217",
+    "cmath-test-826",
+    "cmath-test-469",
+    "cmath-test-190",
+    "cmath-test-498",
+    "cmath-test-695",
+    "cmath-test-987",
+    "cmath-test-797",
+    "cmath-test-988"
+   ]
+  },
+  "mbpp": {
+   "repo": "google-research-datasets/mbpp",
+   "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+   "license": "cc-by-4.0",
+   "loaded": 257,
+   "excluded": {
+    "earlier_data": 0,
+    "content_or_length_rule": 0
+   },
+   "eligible": 257,
+   "chosen": 40,
+   "content_screen_replacements": [],
+   "order_after_chosen": [
+    "mbpp-229",
+    "mbpp-226",
+    "mbpp-430",
+    "mbpp-103",
+    "mbpp-232",
+    "mbpp-432",
+    "mbpp-119",
+    "mbpp-61",
+    "mbpp-299",
+    "mbpp-91",
+    "mbpp-394",
+    "mbpp-140",
+    "mbpp-105",
+    "mbpp-126",
+    "mbpp-389",
+    "mbpp-411",
+    "mbpp-293",
+    "mbpp-419",
+    "mbpp-468",
+    "mbpp-437"
+   ]
+  },
+  "arena": {
+   "repo": "lmarena-ai/arena-hard-auto-v0.1",
+   "revision": "2a69efe86cff85c593cfd4c2b4491c128e52c6f1",
+   "license": "apache-2.0",
+   "loaded": 500,
+   "excluded": {
+    "earlier_data": 50,
+    "content_or_length_rule": 18
+   },
+   "eligible": 432,
+   "chosen": 40,
+   "content_screen_replacements": [],
+   "order_after_chosen": [
+    "ccebedcaff524f589a4cd5ae584fcbc5",
+    "5715cb67b49e4d29bcf462eb44eb0e4e",
+    "398e83fcf3134130a7bafc0d3b2b22ff",
+    "2a6d0b92fbb5448bb2f7540db9645674",
+    "ab91064a64b145558ddd1d7759b3cb75",
+    "61eb140b72ae4802b314a7b828c3ba4b",
+    "f035c1a8f3f74965a3d5a4f257d25a4f",
+    "b91d93746f4e41268b8f1da492b0f2d4",
+    "3f85bf93f18343dbb17e228a214a3800",
+    "beefc3c330484a25b1f49ae18002084e",
+    "946c6e48081e4be695cd876172ce4219",
+    "7df9c568ef274e23abfab5eee3872d8e",
+    "41ae4a2ae9694f70a351ab6315620051",
+    "10accd8dff9a4ee2899288e2c08d8466",
+    "6a111f4604834036b34216553c7f102c",
+    "e64ca084c89c4d59b7718b7199116fd6",
+    "31615ee9cc8448cd9d225bdb87a5ffdc",
+    "a96630eb21164e6b974477ac14c0f8a0",
+    "fd6e7856e1fe489086a831a7893ac3fa",
+    "eea41ce41492458d885d474f6ce575fb"
+   ]
+  }
+ }
+}

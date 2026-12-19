@@ -1,0 +1,24 @@
+You are comparing two AI assistants' answers to the same USER REQUEST. Decide which answer better serves this user.
+
+Judge only correctness and usefulness for the request as written:
+- Does the answer do what the user asked, follow every explicit instruction (format, length, language, items to include), and get facts, numbers and code right?
+- Ignore length, formatting and politeness. A shorter answer that fully does the job is as good as a longer one; do not prefer an answer because it is longer, more detailed or better formatted unless the user asked for that.
+- If both answers are equally good, or equally flawed, say tie.
+
+USER REQUEST:
+<<<
+{prompt}
+>>>
+
+ANSWER A:
+<<<
+{answer_a}
+>>>
+
+ANSWER B:
+<<<
+{answer_b}
+>>>
+
+Reply with only this JSON:
+{{"verdict": "A much better" | "A better" | "tie" | "B better" | "B much better", "reason": "<at most 30 words>"}}
