@@ -65,5 +65,6 @@ analysis/
 ## Licences
 
 - Prompts from public datasets keep their licences: IFEval (Apache-2.0), GSM8K (MIT), CMATH (CC-BY-4.0), MBPP (CC-BY-4.0), Arena-Hard-Auto v0.1 (Apache-2.0).
-- Our business tasks, the answers, grades and summaries: CC-BY-4.0.
+- Our business tasks, the grades and the summaries: CC-BY-4.0.
+- Model answers in `answers.jsonl` were produced through OpenRouter by the models named in each row and are published as produced, subject to the model providers' terms.
 - Our scripts: MIT (`LICENSE`).
