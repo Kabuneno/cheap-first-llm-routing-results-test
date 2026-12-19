@@ -18,7 +18,7 @@ The cheapest model in a four-model pool (GPT-6 Luna) answers every request first
 |---|---|---|---|
 | Total cost, 200 prompts | $0.065 | $0.695 | $0.231 |
 | Passed (all 200 prompts) | 90.5% | 92.5% | not judged on all |
-| Passed (130 code-graded prompts) | 90.0% | | 93.8% |
+| Passed (130 code-graded prompts) | 90.0% | 91.5% | 93.8% |
 
 - **Cost: our router cost 9.3% of OpenRouter Auto's cost** (95% interval 6.3% to 14.4%) and 28.1% of always-Terra's (20.9% to 38.9%).
 - **Quality: 2.0 points below Auto** (95% interval −6.0 to +2.0); our router passed 7 prompts that Auto failed, and Auto passed 11 that ours failed. Against always-Terra on the code-graded prompts: −3.8 points (−9.2 to +1.5).
@@ -28,12 +28,23 @@ Full results: `results/2026-12-19/summary.md`; exclusions and the one amendment:
 
 These results agree with the main evidence in our paper, two pre-registered evaluations whose data is not public: on 441 single requests our router cost 11.6% of Auto's at −2.0 points (95% CI −4.8 to +0.7), and on 200 conversations 6.5%.
 
+## How to check our numbers
+
+Every number in `results/2026-12-19/summary.md` can be recomputed from the published answers and grades, with standard Python 3 and no other packages:
+
+```bash
+python analysis/recompute.py --results results/2026-12-19
+```
+
+It rewrites `summary.md` and `summary.json` in that folder; they should come out identical. To re-grade the code-graded answers yourself, the graders are in `grading/` (the IFEval checker needs `pip install "lm_eval[ifeval]"`). Every judge grade in `grades.jsonl` includes the judge's score, a one-line reason and its full critique.
+
 ## Repository layout
 
 ```
 PROTOCOL.md                  what was decided before the run
 prompts/
   select_prompts.py          draws the 170 public-dataset prompts (seed 20261219)
+  draw_prompts_colab.ipynb   the notebook that ran select_prompts.py
   selection_manifest.json    dataset revisions, exclusion counts, replacement order
   business_tasks.jsonl       the 30 team-written tasks with their checklists
   test_prompts.jsonl         the 170 drawn prompts (with their tests or answer keys)
@@ -46,6 +57,7 @@ results/2026-12-19/
   grades.jsonl               per prompt and system: pass/fail, judge score and reason
   summary.md / summary.json  the reported numbers
   DEVIATIONS.md              exclusions and any deviation from the protocol
+  not_run.json               prompts not run (none) and the total measured spend
 analysis/
   recompute.py               recomputes every number in summary.md from the files above
 ```
@@ -54,4 +66,4 @@ analysis/
 
 - Prompts from public datasets keep their licences: IFEval (Apache-2.0), GSM8K (MIT), CMATH (CC-BY-4.0), MBPP (CC-BY-4.0), Arena-Hard-Auto v0.1 (Apache-2.0).
 - Our business tasks, the answers, grades and summaries: CC-BY-4.0.
-- Our scripts: MIT.
+- Our scripts: MIT (`LICENSE`).
